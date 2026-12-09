@@ -24,6 +24,17 @@ class Product extends Model
     public const int LOW_STOCK_THRESHOLD = 5;
 
     /**
+     * Allowed ?sort= values for the shop. Anything else falls back to "newest".
+     *
+     * @var array<string, string>
+     */
+    public const array SORT_OPTIONS = [
+        'newest' => 'Newest',
+        'price_asc' => 'Price: low to high',
+        'price_desc' => 'Price: high to low',
+    ];
+
+    /**
      * @var list<string>
      */
     protected $fillable = [
@@ -113,6 +124,35 @@ class Product extends Model
         $query->where('stock', 0);
     }
 
+    /**
+     * Products in the category with this slug (no filter when empty).
+     *
+     * @param  Builder<Product>  $query
+     */
+    #[Scope]
+    protected function inCategory(Builder $query, ?string $slug): void
+    {
+        if ($slug !== null && $slug !== '') {
+            $query->whereHas('category', fn (Builder $category) => $category->where('slug', $slug));
+        }
+    }
+
+    /**
+     * Order by one of SORT_OPTIONS. Unknown values mean "newest", so the
+     * user can never choose an arbitrary column to sort by.
+     *
+     * @param  Builder<Product>  $query
+     */
+    #[Scope]
+    protected function sortBy(Builder $query, ?string $sort): void
+    {
+        match ($sort) {
+            'price_asc' => $query->orderBy('price')->orderBy('id'),
+            'price_desc' => $query->orderByDesc('price')->orderBy('id'),
+            default => $query->latest()->orderByDesc('id'),
+        };
+    }
+
     public function isInStock(): bool
     {
         return $this->stock > 0;
@@ -121,5 +161,13 @@ class Product extends Model
     public function isLowStock(): bool
     {
         return $this->stock > 0 && $this->stock <= self::LOW_STOCK_THRESHOLD;
+    }
+
+    /**
+     * Price for display, e.g. "$14.90".
+     */
+    public function formattedPrice(): string
+    {
+        return '$'.number_format((float) $this->price, 2);
     }
 }

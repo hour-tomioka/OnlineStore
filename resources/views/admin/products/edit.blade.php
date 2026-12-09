@@ -1,7 +1,7 @@
 <x-admin-layout title="Edit product">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="h4 mb-0">Edit product</h1>
-        <x-stock-badge :stock="$product->stock" />
+        <x-stock-badge :product="$product" />
     </div>
 
     <div class="card mb-4">

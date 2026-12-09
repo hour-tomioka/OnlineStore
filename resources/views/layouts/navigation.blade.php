@@ -15,8 +15,8 @@
             {{-- Left side --}}
             <ul class="navbar-nav me-auto">
                 <li class="nav-item">
-                    <a @class(['nav-link', 'active' => request()->routeIs('home')])
-                       href="{{ route('home') }}">Home</a>
+                    <a @class(['nav-link', 'active' => request()->routeIs('home', 'products.show')])
+                       href="{{ route('home') }}">Shop</a>
                 </li>
 
                 @auth
@@ -30,6 +30,17 @@
                     @endif
                 @endauth
             </ul>
+
+            {{-- Product search: submits to the shop home as ?q= --}}
+            <form method="GET" action="{{ route('home') }}" class="d-flex my-2 my-lg-0 me-lg-3 navbar-search" role="search">
+                <div class="input-group input-group-sm">
+                    <input type="search" name="q" value="{{ request()->routeIs('home') ? request('q') : '' }}"
+                           class="form-control" placeholder="Search products" aria-label="Search products">
+                    <button type="submit" class="btn btn-primary" aria-label="Search">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </form>
 
             {{-- Right side --}}
             <ul class="navbar-nav ms-auto align-items-lg-center">
