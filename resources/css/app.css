@@ -104,3 +104,41 @@ body,
     background-color: #b91c1c;
     color: #fff;
 }
+
+/* Admin sidebar */
+.admin-sidebar .nav-link {
+    color: #334155;
+    border-radius: 8px;
+}
+
+.admin-sidebar .nav-link:hover {
+    background-color: var(--tn-bg);
+}
+
+.admin-sidebar .nav-link.active {
+    background-color: var(--tn-accent);
+    color: #fff;
+}
+
+/* Product thumbnails in the admin table */
+.product-thumb {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--tn-border);
+}
+
+.product-thumb-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--tn-bg);
+    color: #94a3b8;
+}
+
+.product-image-preview {
+    aspect-ratio: 1;
+    object-fit: cover;
+    width: 100%;
+}

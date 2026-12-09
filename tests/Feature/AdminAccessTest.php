@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\Product;
 use App\Models\User;
 
 test('guests are redirected to login from the admin area', function () {
@@ -40,4 +41,20 @@ test('registering with role=admin still creates a customer', function () {
     ]);
 
     expect(User::where('email', 'sneaky@example.com')->first()->isAdmin())->toBeFalse();
+});
+
+test('admin dashboard shows product, category and stock counts', function () {
+    $admin = User::factory()->admin()->create();
+    Product::factory(4)->create(['stock' => 50]);
+    Product::factory(2)->lowStock()->create();
+    Product::factory()->outOfStock()->create();
+
+    $this->actingAs($admin)
+        ->get('/admin')
+        ->assertOk()
+        ->assertViewHas('productCount', 7)
+        ->assertViewHas('categoryCount', 7)
+        ->assertViewHas('lowStockCount', 2)
+        ->assertViewHas('outOfStockCount', 1)
+        ->assertSeeInOrder(['Products', '7', 'Categories', '7', 'Low stock', '2', 'Out of stock', '1']);
 });
