@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Database\Factories\ProductFactory;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -66,6 +68,49 @@ class Product extends Model
     public function primaryImage(): HasOne
     {
         return $this->hasOne(ProductImage::class)->where('is_primary', true);
+    }
+
+    /**
+     * @return HasMany<OrderItem, $this>
+     */
+    public function orderItems(): HasMany
+    {
+        return $this->hasMany(OrderItem::class);
+    }
+
+    /**
+     * Products whose name contains the search text (no filter when empty).
+     *
+     * @param  Builder<Product>  $query
+     */
+    #[Scope]
+    protected function search(Builder $query, ?string $term): void
+    {
+        $term = trim((string) $term);
+
+        if ($term !== '') {
+            $query->where('name', 'like', '%'.addcslashes($term, '%_\\').'%');
+        }
+    }
+
+    /**
+     * Products with 1 to LOW_STOCK_THRESHOLD items left.
+     *
+     * @param  Builder<Product>  $query
+     */
+    #[Scope]
+    protected function lowStock(Builder $query): void
+    {
+        $query->whereBetween('stock', [1, self::LOW_STOCK_THRESHOLD]);
+    }
+
+    /**
+     * @param  Builder<Product>  $query
+     */
+    #[Scope]
+    protected function outOfStock(Builder $query): void
+    {
+        $query->where('stock', 0);
     }
 
     public function isInStock(): bool
