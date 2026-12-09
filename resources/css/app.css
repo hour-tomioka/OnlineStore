@@ -1,9 +1,106 @@
-@import 'tailwindcss';
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+/* ---- Your own styles go below Bootstrap so they win ---- */
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+/* TechNest brand: teal accent, slate background, white cards */
+:root {
+    --tn-accent: #0f766e;
+    --tn-accent-dark: #115e59;
+    --tn-bg: #f1f5f9;
+    --tn-border: #e2e8f0;
+    --tn-radius: 12px;
+
+    /* Bootstrap reads these, so "primary" everywhere becomes teal */
+    --bs-primary: var(--tn-accent);
+    --bs-primary-rgb: 15, 118, 110;
+    --bs-link-color: var(--tn-accent);
+    --bs-link-color-rgb: 15, 118, 110;
+    --bs-link-hover-color: var(--tn-accent-dark);
+    --bs-link-hover-color-rgb: 17, 94, 89;
+    --bs-body-bg: var(--tn-bg);
+    --bs-border-color: var(--tn-border);
+    --bs-border-radius: var(--tn-radius);
+    --bs-focus-ring-color: rgba(15, 118, 110, 0.25);
+}
+
+body,
+.bg-light {
+    background-color: var(--tn-bg) !important;
+}
+
+.card {
+    --bs-card-bg: #fff;
+    --bs-card-border-color: var(--tn-border);
+    --bs-card-border-radius: var(--tn-radius);
+    --bs-card-inner-border-radius: calc(var(--tn-radius) - 1px);
+    border: 1px solid var(--tn-border) !important;
+}
+
+/* Keep the red border on the "Delete account" card */
+.card.border-danger {
+    border-color: var(--bs-danger) !important;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--tn-accent);
+    --bs-btn-border-color: var(--tn-accent);
+    --bs-btn-hover-bg: var(--tn-accent-dark);
+    --bs-btn-hover-border-color: var(--tn-accent-dark);
+    --bs-btn-active-bg: var(--tn-accent-dark);
+    --bs-btn-active-border-color: var(--tn-accent-dark);
+    --bs-btn-disabled-bg: var(--tn-accent);
+    --bs-btn-disabled-border-color: var(--tn-accent);
+    --bs-btn-focus-shadow-rgb: 15, 118, 110;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--tn-accent);
+    --bs-btn-border-color: var(--tn-accent);
+    --bs-btn-hover-bg: var(--tn-accent);
+    --bs-btn-hover-border-color: var(--tn-accent);
+    --bs-btn-active-bg: var(--tn-accent-dark);
+    --bs-btn-active-border-color: var(--tn-accent-dark);
+    --bs-btn-focus-shadow-rgb: 15, 118, 110;
+}
+
+.form-control:focus,
+.form-check-input:focus {
+    border-color: var(--tn-accent);
+    box-shadow: 0 0 0 0.25rem rgba(15, 118, 110, 0.25);
+}
+
+.form-check-input:checked {
+    background-color: var(--tn-accent);
+    border-color: var(--tn-accent);
+}
+
+.navbar-brand,
+.navbar-brand i {
+    color: var(--tn-accent) !important;
+}
+
+.navbar-brand i {
+    font-size: 1.4rem;
+}
+
+.stat-card .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Stock badges (for the product pages): green / amber / red */
+.badge-stock-in {
+    background-color: #15803d;
+    color: #fff;
+}
+
+.badge-stock-low {
+    background-color: #f59e0b;
+    color: #1f2937;
+}
+
+.badge-stock-out {
+    background-color: #b91c1c;
+    color: #fff;
 }
