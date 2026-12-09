@@ -1,9 +1,10 @@
-@props(['stock'])
+@props(['product'])
 
-@if ($stock <= 0)
+{{-- Usage: <x-stock-badge :product="$product" /> --}}
+@if (! $product->isInStock())
     <span {{ $attributes->class('badge badge-stock-out') }}>Out of stock</span>
-@elseif ($stock <= \App\Models\Product::LOW_STOCK_THRESHOLD)
-    <span {{ $attributes->class('badge badge-stock-low') }}>Only {{ $stock }} left</span>
+@elseif ($product->isLowStock())
+    <span {{ $attributes->class('badge badge-stock-low') }}>Only {{ $product->stock }} left</span>
 @else
     <span {{ $attributes->class('badge badge-stock-in') }}>In stock</span>
 @endif

@@ -44,9 +44,9 @@
                             </td>
                             <td class="fw-semibold">{{ $product->name }}</td>
                             <td class="text-muted">{{ $product->category->name }}</td>
-                            <td class="text-end">${{ number_format((float) $product->price, 2) }}</td>
+                            <td class="text-end">{{ $product->formattedPrice() }}</td>
                             <td>
-                                <x-stock-badge :stock="$product->stock" />
+                                <x-stock-badge :product="$product" />
                                 <div class="small text-muted">{{ $product->stock }} pcs</div>
                             </td>
                             <td class="text-end pe-4 text-nowrap">
