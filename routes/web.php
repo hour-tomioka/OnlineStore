@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\PromoCodeController;
+use App\Http\Controllers\Admin\SalesReportController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CartPromoController;
 use App\Http\Controllers\ProductController;
@@ -50,6 +51,7 @@ Route::middleware(['auth', 'admin'])
     ->name('admin.')
     ->group(function () {
         Route::get('/', DashboardController::class)->name('dashboard');
+        Route::get('reports/sales', SalesReportController::class)->name('reports.sales');
 
         Route::resource('categories', CategoryController::class)->except('show');
         Route::resource('products', AdminProductController::class)->except('show');
