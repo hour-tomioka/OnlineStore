@@ -1,5 +1,7 @@
 # TechNest — Online Store
 
+![Tests](https://github.com/hour-tomioka/OnlineStore/actions/workflows/tests.yml/badge.svg)
+
 **Chhun Menghour** · PHP & AJAX Final Exam (STEP IT Academy) · **Topic A: Online Store (e-commerce)**
 
 A Laravel online shop: visitors browse a product catalog, filter and search, add items to a
@@ -47,7 +49,7 @@ sales chart on the dashboard.
 
 ## Tech stack
 
-- **PHP 8.3 or newer** (required — the code uses typed class constants)
+- **PHP 8.4.1 or newer** (required by the locked Laravel 13 dependencies, e.g. Symfony 8 and Pest 4)
 - Laravel 13, Laravel Breeze (Blade)
 - MySQL 8
 - Composer 2, Node.js 20+ and npm
