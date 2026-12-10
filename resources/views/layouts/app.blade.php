@@ -8,6 +8,7 @@
     <title>@isset($title){{ $title }} · @endisset{{ config('app.name') }}</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @stack('scripts') {{-- page-only scripts, e.g. the admin dashboard charts --}}
 </head>
 <body class="bg-light d-flex flex-column min-vh-100">
     @include('layouts.navigation')

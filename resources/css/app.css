@@ -84,6 +84,12 @@ body,
     font-size: 1.4rem;
 }
 
+/* Charts need a parent with a fixed height to stay responsive */
+.chart-box {
+    position: relative;
+    height: 300px;
+}
+
 .stat-card .stat-value {
     font-size: 2rem;
     font-weight: 700;
