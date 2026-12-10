@@ -50,9 +50,8 @@
                        href="{{ route('cart.index') }}" aria-label="Cart, {{ $cartCount }} {{ Str::plural('item', $cartCount) }}">
                         <i class="bi bi-cart3 fs-5"></i>
                         <span class="d-lg-none ms-1">Cart</span>
-                        @if ($cartCount > 0)
-                            <span class="badge rounded-pill bg-primary cart-badge" data-cart-count>{{ $cartCount }}</span>
-                        @endif
+                        {{-- Always rendered (hidden when 0) so cart.js can show it after an AJAX add --}}
+                        <span @class(['badge rounded-pill bg-primary cart-badge', 'd-none' => $cartCount === 0]) data-cart-count>{{ $cartCount }}</span>
                     </a>
                 </li>
 

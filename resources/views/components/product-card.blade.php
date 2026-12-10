@@ -23,7 +23,7 @@
         </div>
 
         {{-- Sits above the card's stretched link so it stays clickable --}}
-        <form method="POST" action="{{ route('cart.add') }}" class="card-cart-form mt-2">
+        <form method="POST" action="{{ route('cart.add') }}" data-ajax-cart class="card-cart-form mt-2">
             @csrf
             <input type="hidden" name="product_id" value="{{ $product->id }}">
             <input type="hidden" name="quantity" value="1">
