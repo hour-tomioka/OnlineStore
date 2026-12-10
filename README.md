@@ -1,58 +1,190 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# TechNest — Online Store
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Chhun Menghour** · PHP & AJAX Final Exam (STEP IT Academy) · **Topic A: Online Store (e-commerce)**
 
-## About Laravel
+A Laravel online shop: visitors browse a product catalog, filter and search, add items to a
+cart without page reloads, and place orders. Customers see their order history; an
+administrator manages categories, products (with photos), orders and promo codes, and sees a
+sales chart on the dashboard.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Common requirements
 
-## Learning Laravel
+| Requirement             | How it is done                                                                                                                                      |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Authentication          | Laravel Breeze (register, login, logout, password reset), passwords hashed with bcrypt                                                              |
+| Authorization (2 roles) | `admin` / `customer` (`App\Enums\UserRole`), `admin` middleware on every admin route, `OrderPolicy` so customers only see their own orders          |
+| CRUD + validation       | Categories, products, promo codes, orders (status); every input validated in Form Requests                                                          |
+| One-to-many             | Category → products, product → images, user → orders, order → order items                                                                           |
+| Many-to-many            | Orders ↔ products through `order_items` (with `quantity` and `unit_price`)                                                                          |
+| File upload             | Product photos: `image`, jpg/png/webp, max 2 MB, random file names, stored on the public disk                                                       |
+| AJAX                    | Add to cart with `fetch()` → JSON → live cart badge + toast, no reload; sales chart loaded from a JSON endpoint                                     |
+| Search / filter         | Catalog search by name, category filter, sort by price/newest; admin search                                                                         |
+| Security                | Eloquent only (no SQL injection), Blade `{{ }}` escaping (no XSS), `@csrf` on every form, hashed passwords, server-side authorization, safe uploads |
+| Responsive UI           | Bootstrap 5 + Bootstrap Icons, works on phone and desktop                                                                                           |
+| Seed data               | `php artisan migrate --seed` creates users, 4 categories, 8 products with photos, ~25 orders and promo codes                                        |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Online Store must-haves
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Product catalog with categories, prices, stock and images
+- Category filter and product search
+- Session cart: add, update quantity, remove
+- Checkout creates an order + order items and decrements stock, inside a database
+  transaction with row locking (no overselling)
+- Customer accounts with order history
+- Admin area: manage products and categories, view and update orders
+- AJAX add-to-cart with live cart count
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Stretch goals
 
-## Agentic Development
+- **Promo codes** — percent or fixed discounts, minimum order, expiry date, usage limit
+- **Sales report chart** — revenue for the last 30 days and top 5 products (JSON endpoint + Chart.js)
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
+
+## Tech stack
+
+- **PHP 8.3 or newer** (required — the code uses typed class constants)
+- Laravel 13, Laravel Breeze (Blade)
+- MySQL 8
+- Composer 2, Node.js 20+ and npm
+- Bootstrap 5, Bootstrap Icons, Chart.js (built with Vite)
+- Pest for automated tests
+
+---
+
+## Setup
 
 ```bash
-composer require laravel/boost --dev
+# 1. Get the code
+git clone https://github.com/hour-tomioka/OnlineStore.git
+cd OnlineStore
 
-php artisan boost:install
+# 2. Install dependencies
+composer install
+npm install
+
+# 3. Environment
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Create an empty MySQL database:
 
-## Contributing
+```sql
+CREATE DATABASE online_store CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Then set your MySQL user and password in `.env`:
 
-## Code of Conduct
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=online_store
+DB_USERNAME=root
+DB_PASSWORD=your_password
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+# 4. Tables + sample data
+php artisan migrate --seed
+php artisan storage:link
 
-## Security Vulnerabilities
+# 5. Build CSS/JS and start
+npm run build
+php artisan serve
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Open **http://localhost:8000**.
 
-## License
+To reset all data at any time: `php artisan migrate:fresh --seed`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Demo accounts
+
+| Role     | Email                  | Password   |
+| -------- | ---------------------- | ---------- |
+| Admin    | `admin@example.com`    | `password` |
+| Customer | `customer@example.com` | `password` |
+
+The admin area is at **/admin** (customers get 403 there).
+
+### Promo codes to try
+
+| Code       | Effect                       |
+| ---------- | ---------------------------- |
+| `SAVE10`   | 10% off                      |
+| `WELCOME5` | $5 off orders of $30 or more |
+| `OLDCODE`  | Expired — shows an error     |
+
+---
+
+## Running the tests
+
+```bash
+php artisan test
+```
+
+The tests use an in-memory SQLite database, so they never touch your MySQL data. They cover
+the happy paths, validation failures, authorization (customers blocked from admin pages and
+from other users' orders), overselling, promo code rules, the AJAX JSON responses and XSS escaping.
+
+The manual test plan and the security self-check are in [TESTPLAN.md](TESTPLAN.md).
+
+---
+
+## Where the main code is
+
+| What                               | Where                                       |
+| ---------------------------------- | ------------------------------------------- |
+| Cart logic (session)               | `app/Services/CartService.php`              |
+| Checkout (transaction, stock lock) | `app/Services/CheckoutService.php`          |
+| Image upload                       | `app/Services/ImageUploadService.php`       |
+| Sales report data                  | `app/Services/SalesReportService.php`       |
+| Validation                         | `app/Http/Requests/`                        |
+| Admin guard                        | `app/Http/Middleware/EnsureUserIsAdmin.php` |
+| Order access rules                 | `app/Policies/OrderPolicy.php`              |
+| AJAX add to cart                   | `resources/js/cart.js`                      |
+| Sales chart                        | `resources/js/admin-dashboard.js`           |
+| Routes                             | `routes/web.php`                            |
+
+---
+
+## Database
+
+```mermaid
+erDiagram
+    USERS ||--o{ ORDERS : places
+    CATEGORIES ||--o{ PRODUCTS : contains
+    PRODUCTS ||--o{ PRODUCT_IMAGES : has
+    ORDERS ||--|{ ORDER_ITEMS : contains
+    PRODUCTS ||--o{ ORDER_ITEMS : "sold in"
+    PROMO_CODES |o--o{ ORDERS : "applied to"
+
+    USERS { bigint id string name string email string password string role }
+    CATEGORIES { bigint id string name string slug }
+    PRODUCTS { bigint id bigint category_id string name string slug decimal price int stock }
+    PRODUCT_IMAGES { bigint id bigint product_id string path bool is_primary }
+    ORDERS { bigint id bigint user_id bigint promo_code_id string status decimal subtotal decimal discount decimal total }
+    ORDER_ITEMS { bigint id bigint order_id bigint product_id int quantity decimal unit_price }
+    PROMO_CODES { bigint id string code string type decimal value int max_uses int used_count datetime expires_at }
+```
+
+`order_items` is the pivot between orders and products. `unit_price` keeps the price the
+customer actually paid, even if the product price changes later.
+
+---
+
+## Development
+
+Built feature by feature on Git branches (`feature/auth`, `feature/database`,
+`feature/admin-catalog`, `feature/catalog`, `feature/cart`, `feature/checkout`,
+`feature/ajax-cart`, `feature/promo-codes`, `feature/sales-report`) and merged into `main`.
+
+I used AI assistants (Claude and Claude Code) for guidance and code generation. I reviewed,
+tested and can explain every part of the code.
