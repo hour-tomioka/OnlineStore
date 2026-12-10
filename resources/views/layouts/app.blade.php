@@ -26,6 +26,9 @@
         {{ $slot }}
     </main>
 
+    {{-- Toasts from resources/js/cart.js appear here; aria-live makes screen readers announce them --}}
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
     <footer class="bg-white border-top py-3 mt-auto">
         <div class="container text-center small text-muted">
             &copy; {{ date('Y') }} {{ config('app.name') }}

@@ -111,6 +111,14 @@ class CartService
         return round($this->resolve(repair: false)->sum(fn (CartItem $item): float => $item->lineTotal()), 2);
     }
 
+    /**
+     * The subtotal as shown to customers, e.g. "$57.80".
+     */
+    public function formattedSubtotal(): string
+    {
+        return '$'.number_format($this->subtotal(), 2);
+    }
+
     public function isEmpty(): bool
     {
         return $this->raw() === [];

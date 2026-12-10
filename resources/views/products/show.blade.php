@@ -63,7 +63,7 @@
                         <p class="text-secondary">{{ $product->description }}</p>
                     @endif
 
-                    <form method="POST" action="{{ route('cart.add') }}" class="mt-4">
+                    <form method="POST" action="{{ route('cart.add') }}" data-ajax-cart class="mt-4">
                         @csrf
                         <input type="hidden" name="product_id" value="{{ $product->id }}">
 

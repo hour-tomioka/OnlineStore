@@ -27,7 +27,9 @@ class CartController extends Controller
     }
 
     /**
-     * Returns JSON for AJAX requests (step 7) and a redirect for normal forms.
+     * Returns JSON for AJAX requests (resources/js/cart.js) and a redirect for normal forms.
+     * Stock errors are thrown by CartService as a ValidationException, which Laravel turns
+     * into a 422 JSON response for AJAX requests and a redirect with errors otherwise.
      */
     public function add(AddToCartRequest $request): RedirectResponse|JsonResponse
     {
@@ -41,7 +43,8 @@ class CartController extends Controller
         if ($request->expectsJson()) {
             return response()->json([
                 'message' => $message,
-                'cart_count' => $this->cart->count(),
+                'count' => $this->cart->count(),
+                'subtotal' => $this->cart->formattedSubtotal(),
             ]);
         }
 
