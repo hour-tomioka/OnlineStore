@@ -18,11 +18,14 @@ class CartController extends Controller
 
     public function index(): View
     {
-        $items = $this->cart->items();
+        $items = $this->cart->items(); // first: this also repairs the cart
 
         return view('cart.index', [
             'items' => $items,
             'subtotal' => $this->cart->subtotal(),
+            'promoCode' => $this->cart->promoCode(),
+            'discount' => $this->cart->discount(),
+            'total' => $this->cart->total(),
         ]);
     }
 

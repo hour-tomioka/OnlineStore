@@ -24,6 +24,8 @@ class Order extends Model
      * @var list<string>
      */
     protected $fillable = [
+        'subtotal',
+        'discount',
         'total',
         'shipping_name',
         'shipping_phone',
@@ -44,6 +46,8 @@ class Order extends Model
     {
         return [
             'status' => OrderStatus::class,
+            'subtotal' => 'decimal:2',
+            'discount' => 'decimal:2',
             'total' => 'decimal:2',
         ];
     }
@@ -54,6 +58,16 @@ class Order extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * The promo code used for this order (null when none, or when the code was deleted later).
+     *
+     * @return BelongsTo<PromoCode, $this>
+     */
+    public function promoCode(): BelongsTo
+    {
+        return $this->belongsTo(PromoCode::class);
     }
 
     /**

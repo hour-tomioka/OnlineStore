@@ -5,6 +5,7 @@
         ['route' => 'admin.dashboard', 'active' => 'admin.dashboard', 'icon' => 'speedometer2', 'label' => 'Dashboard'],
         ['route' => 'admin.products.index', 'active' => 'admin.products.*', 'icon' => 'box-seam', 'label' => 'Products'],
         ['route' => 'admin.categories.index', 'active' => 'admin.categories.*', 'icon' => 'tags', 'label' => 'Categories'],
+        ['route' => 'admin.promo-codes.index', 'active' => 'admin.promo-codes.*', 'icon' => 'ticket-perforated', 'label' => 'Promo codes'],
         ['route' => 'admin.orders.index', 'active' => 'admin.orders.*', 'icon' => 'receipt', 'label' => 'Orders'],
     ];
 @endphp
