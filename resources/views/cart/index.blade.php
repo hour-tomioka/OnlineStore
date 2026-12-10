@@ -8,9 +8,11 @@
         </a>
     </div>
 
-    @if ($errors->any())
+    {{-- Promo code errors are shown under the promo input instead --}}
+    @php($cartErrors = collect($errors->getMessages())->except('code')->flatten())
+    @if ($cartErrors->isNotEmpty())
         <div class="alert alert-danger" role="alert">
-            @foreach ($errors->all() as $message)
+            @foreach ($cartErrors as $message)
                 <div>{{ $message }}</div>
             @endforeach
         </div>
@@ -96,13 +98,43 @@
                         <dl class="row mb-0">
                             <dt class="col-6 fw-normal text-muted">Subtotal</dt>
                             <dd class="col-6 text-end" data-cart-subtotal>${{ number_format($subtotal, 2) }}</dd>
+
+                            @if ($promoCode)
+                                <dt class="col-7 fw-normal text-success">
+                                    {{ $promoCode->code }} ({{ $promoCode->formattedValue() }})
+                                    <form method="POST" action="{{ route('cart.promo.remove') }}" class="d-inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-link btn-sm p-0 align-baseline">Remove</button>
+                                    </form>
+                                </dt>
+                                <dd class="col-5 text-end text-success" data-cart-discount>−${{ number_format($discount, 2) }}</dd>
+                            @endif
+
                             <dt class="col-6 fw-normal text-muted">Shipping</dt>
                             <dd class="col-6 text-end">Free</dd>
                         </dl>
+
+                        @unless ($promoCode)
+                            <form method="POST" action="{{ route('cart.promo.apply') }}" class="mt-3">
+                                @csrf
+                                <label for="promo-code" class="form-label small text-muted">Promo code</label>
+                                <div class="input-group has-validation">
+                                    <input id="promo-code" type="text" name="code" value="{{ old('code') }}" maxlength="30"
+                                           class="form-control text-uppercase @error('code') is-invalid @enderror"
+                                           placeholder="e.g. SAVE10" autocomplete="off">
+                                    <button type="submit" class="btn btn-outline-primary">Apply</button>
+                                    @error('code')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </form>
+                        @endunless
+
                         <hr>
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <span class="fw-semibold">Total</span>
-                            <span class="fs-4 fw-bold text-primary" data-cart-total>${{ number_format($subtotal, 2) }}</span>
+                            <span class="fs-4 fw-bold text-primary" data-cart-total>${{ number_format($total, 2) }}</span>
                         </div>
                         <a href="{{ url('/checkout') }}" class="btn btn-primary btn-lg w-100">
                             Proceed to checkout <i class="bi bi-arrow-right"></i>
