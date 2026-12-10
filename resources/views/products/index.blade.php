@@ -35,6 +35,14 @@
 
         {{-- Right: results --}}
         <section class="col-12 col-lg-9">
+            @if ($errors->any())
+                <div class="alert alert-danger" role="alert">
+                    @foreach ($errors->all() as $message)
+                        <div>{{ $message }}</div>
+                    @endforeach
+                </div>
+            @endif
+
             <form method="GET" action="{{ route('home') }}"
                   class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
                 @if ($activeCategory !== '')

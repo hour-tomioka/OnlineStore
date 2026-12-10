@@ -219,3 +219,25 @@ body,
     height: 100%;
     object-fit: cover;
 }
+
+/* ---- Cart ---- */
+.cart-badge {
+    position: absolute;
+    top: 2px;
+    left: 22px;
+    font-size: 0.65rem;
+}
+
+/* Product card button must sit above the card's stretched link */
+.card-cart-form {
+    position: relative;
+    z-index: 2;
+}
+
+.cart-table {
+    min-width: 640px; /* scroll sideways on phones instead of squashing */
+}
+
+.cart-qty-form .form-control {
+    width: 72px;
+}

@@ -21,5 +21,15 @@
             <span class="fw-bold">{{ $product->formattedPrice() }}</span>
             <x-stock-badge :product="$product" />
         </div>
+
+        {{-- Sits above the card's stretched link so it stays clickable --}}
+        <form method="POST" action="{{ route('cart.add') }}" class="card-cart-form mt-2">
+            @csrf
+            <input type="hidden" name="product_id" value="{{ $product->id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm btn-outline-primary w-100" @disabled(! $product->isInStock())>
+                <i class="bi bi-cart-plus"></i> {{ $product->isInStock() ? 'Add to cart' : 'Sold out' }}
+            </button>
+        </form>
     </div>
 </div>
