@@ -140,7 +140,7 @@ test('add returns JSON for AJAX requests', function () {
         ->assertOk()
         ->assertJson([
             'message' => 'Added 2 × Braided USB-C Cable to your cart.',
-            'cart_count' => 2,
+            'count' => 2,
         ]);
 
     $this->postJson('/cart/items', ['product_id' => $this->product->id, 'quantity' => 9])
