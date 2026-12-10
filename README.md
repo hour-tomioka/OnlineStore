@@ -49,7 +49,7 @@ sales chart on the dashboard.
 
 ## Tech stack
 
-- **PHP 8.4.1 or newer** (required by the locked Laravel 13 dependencies, e.g. Symfony 8 and Pest 4)
+- **PHP 8.4.1 or newer** (required by the locked Laravel 13 dependencies, e.g. Symfony 8 and Pest 5)
 - Laravel 13, Laravel Breeze (Blade)
 - MySQL 8
 - Composer 2, Node.js 20+ and npm
