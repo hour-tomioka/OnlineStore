@@ -8,8 +8,10 @@ use App\Models\ProductImage;
 use Database\Seeders\CategorySeeder;
 use Database\Seeders\ProductSeeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 beforeEach(function () {
+    Storage::fake('public'); // ProductSeeder may copy demo photos: keep them out of real storage
     $this->seed([CategorySeeder::class, ProductSeeder::class]);
 });
 

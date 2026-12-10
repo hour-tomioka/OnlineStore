@@ -12,6 +12,9 @@ use App\Models\User;
 use Database\Seeders\CategorySeeder;
 use Database\Seeders\ProductSeeder;
 use Illuminate\Database\QueryException;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 test('an order links its products through order_items with quantity and unit price', function () {
     $order = Order::factory()->create();
@@ -107,10 +110,33 @@ test('stock helpers drive the stock badges', function (int $stock, bool $inStock
 ]);
 
 test('the seeders create the 4 categories and 8 products', function () {
+    Storage::fake('public'); // ProductSeeder may copy demo photos: keep them out of real storage
     $this->seed([CategorySeeder::class, ProductSeeder::class]);
 
     expect(Category::pluck('name')->all())->toBe(CategorySeeder::NAMES)
         ->and(Product::count())->toBe(8);
 
     Category::all()->each(fn (Category $category) => expect($category->products)->toHaveCount(2));
+});
+
+test('the product seeder uses a demo photo named after the slug and skips products without one', function () {
+    Storage::fake('public');
+    $photos = storage_path('framework/testing/seeder-photos');
+    File::ensureDirectoryExists($photos);
+    $image = UploadedFile::fake()->image('photo.png'); // keep it in a variable so its temp file lives
+    File::copy($image->getRealPath(), "{$photos}/65w-usb-c-gan-charger.png");
+
+    $this->seed(CategorySeeder::class);
+    (new ProductSeeder($photos))->run();
+    (new ProductSeeder($photos))->run(); // seeding twice must not add a second photo
+
+    $charger = Product::where('slug', '65w-usb-c-gan-charger')->sole();
+
+    expect($charger->images)->toHaveCount(1)
+        ->and($charger->primaryImage->path)->toBe('products/65w-usb-c-gan-charger.png')
+        ->and(ProductImage::count())->toBe(1); // the other 7 have no photo file
+
+    Storage::disk('public')->assertExists('products/65w-usb-c-gan-charger.png');
+
+    File::deleteDirectory($photos);
 });
