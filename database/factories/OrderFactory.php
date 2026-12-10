@@ -19,10 +19,14 @@ class OrderFactory extends Factory
      */
     public function definition(): array
     {
+        $total = fake()->randomFloat(2, 10, 300);
+
         return [
             'user_id' => User::factory(),
             'status' => OrderStatus::Pending,
-            'total' => fake()->randomFloat(2, 10, 300),
+            'subtotal' => $total, // no discount by default
+            'discount' => 0,
+            'total' => $total,
             'shipping_name' => fake()->name(),
             'shipping_phone' => fake()->phoneNumber(),
             'shipping_address' => fake()->address(),
