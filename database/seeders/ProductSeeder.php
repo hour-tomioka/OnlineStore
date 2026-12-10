@@ -6,7 +6,10 @@ namespace Database\Seeders;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Services\ImageUploadService;
 use Illuminate\Database\Seeder;
+use Illuminate\Http\File;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ProductSeeder extends Seeder
@@ -36,17 +39,72 @@ class ProductSeeder extends Seeder
         ],
     ];
 
+    /**
+     * Demo photos are looked up in this order of file types.
+     *
+     * @var list<string>
+     */
+    public const array PHOTO_EXTENSIONS = ['jpg', 'png', 'webp'];
+
+    /**
+     * @param  string|null  $photoDirectory  where the demo photos are (tests pass a temporary folder)
+     */
+    public function __construct(private readonly ?string $photoDirectory = null) {}
+
     public function run(): void
     {
         foreach (self::PRODUCTS as $categorySlug => $products) {
             $category = Category::where('slug', $categorySlug)->firstOrFail();
 
-            foreach ($products as $product) {
-                Product::updateOrCreate(
-                    ['slug' => Str::slug($product['name'])],
-                    [...$product, 'category_id' => $category->id],
+            foreach ($products as $attributes) {
+                $product = Product::updateOrCreate(
+                    ['slug' => Str::slug($attributes['name'])],
+                    [...$attributes, 'category_id' => $category->id],
                 );
+
+                $this->attachDemoPhoto($product);
             }
         }
+    }
+
+    /**
+     * Copy database/seeders/images/<slug>.jpg|png|webp to the public disk and make it
+     * the product's main image. No photo file? Skip it: the shop shows a placeholder.
+     * A product that already has a main image is left alone, so seeding twice is safe.
+     */
+    private function attachDemoPhoto(Product $product): void
+    {
+        if ($product->images()->where('is_primary', true)->exists()) {
+            return;
+        }
+
+        $photo = $this->findPhoto($product->slug);
+
+        if ($photo === null) {
+            return;
+        }
+
+        $path = Storage::disk(ImageUploadService::DISK)->putFileAs(
+            ImageUploadService::DIRECTORY,
+            new File($photo),
+            $product->slug.'.'.pathinfo($photo, PATHINFO_EXTENSION),
+        );
+
+        $product->images()->create(['path' => $path, 'is_primary' => true]);
+    }
+
+    private function findPhoto(string $slug): ?string
+    {
+        $directory = $this->photoDirectory ?? database_path('seeders/images');
+
+        foreach (self::PHOTO_EXTENSIONS as $extension) {
+            $file = "{$directory}/{$slug}.{$extension}";
+
+            if (is_file($file)) {
+                return $file;
+            }
+        }
+
+        return null;
     }
 }
