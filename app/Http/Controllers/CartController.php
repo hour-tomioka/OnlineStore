@@ -1,0 +1,66 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\AddToCartRequest;
+use App\Http\Requests\UpdateCartRequest;
+use App\Models\Product;
+use App\Services\CartService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
+
+class CartController extends Controller
+{
+    public function __construct(private readonly CartService $cart) {}
+
+    public function index(): View
+    {
+        $items = $this->cart->items();
+
+        return view('cart.index', [
+            'items' => $items,
+            'subtotal' => $this->cart->subtotal(),
+        ]);
+    }
+
+    /**
+     * Returns JSON for AJAX requests (step 7) and a redirect for normal forms.
+     */
+    public function add(AddToCartRequest $request): RedirectResponse|JsonResponse
+    {
+        $product = Product::findOrFail($request->integer('product_id'));
+        $quantity = $request->integer('quantity');
+
+        $this->cart->add($product, $quantity);
+
+        $message = "Added {$quantity} × {$product->name} to your cart.";
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => $message,
+                'cart_count' => $this->cart->count(),
+            ]);
+        }
+
+        return back()->with('success', $message);
+    }
+
+    public function update(UpdateCartRequest $request, Product $product): RedirectResponse
+    {
+        $this->cart->update($product, $request->integer('quantity'));
+
+        return redirect()->route('cart.index')
+            ->with('success', "Updated the quantity of {$product->name}.");
+    }
+
+    public function remove(Product $product): RedirectResponse
+    {
+        $this->cart->remove($product);
+
+        return redirect()->route('cart.index')
+            ->with('success', "Removed {$product->name} from your cart.");
+    }
+}

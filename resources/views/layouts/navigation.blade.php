@@ -44,6 +44,18 @@
 
             {{-- Right side --}}
             <ul class="navbar-nav ms-auto align-items-lg-center">
+                {{-- Cart: $cartCount comes from the View composer in AppServiceProvider --}}
+                <li class="nav-item me-lg-2">
+                    <a @class(['nav-link position-relative', 'active' => request()->routeIs('cart.*')])
+                       href="{{ route('cart.index') }}" aria-label="Cart, {{ $cartCount }} {{ Str::plural('item', $cartCount) }}">
+                        <i class="bi bi-cart3 fs-5"></i>
+                        <span class="d-lg-none ms-1">Cart</span>
+                        @if ($cartCount > 0)
+                            <span class="badge rounded-pill bg-primary cart-badge" data-cart-count>{{ $cartCount }}</span>
+                        @endif
+                    </a>
+                </li>
+
                 @auth
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button"

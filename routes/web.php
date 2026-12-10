@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\ProductImageController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -15,6 +16,16 @@ use Illuminate\Support\Facades\Route;
 */
 Route::get('/', [ProductController::class, 'index'])->name('home');
 Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name('products.show');
+
+/*
+| Session cart: guests can use it too.
+*/
+Route::controller(CartController::class)->prefix('cart')->name('cart.')->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::post('/items', 'add')->name('add');
+    Route::patch('/items/{product}', 'update')->name('update');
+    Route::delete('/items/{product}', 'remove')->name('remove');
+});
 
 Route::get('/dashboard', function () {
     return view('dashboard');

@@ -63,19 +63,30 @@
                         <p class="text-secondary">{{ $product->description }}</p>
                     @endif
 
-                    {{-- Cart is built in step 5: this form is not wired to a route yet. --}}
-                    <form method="POST" action="#" onsubmit="return false;" class="d-flex gap-2 align-items-end mt-4">
+                    <form method="POST" action="{{ route('cart.add') }}" class="mt-4">
                         @csrf
-                        <div style="max-width: 110px;">
-                            <label for="quantity" class="form-label small text-muted">Quantity</label>
-                            <input id="quantity" type="number" name="quantity" value="1" min="1"
-                                   max="{{ max(1, $product->stock) }}" class="form-control"
-                                   @disabled(! $product->isInStock())>
+                        <input type="hidden" name="product_id" value="{{ $product->id }}">
+
+                        <div class="d-flex gap-2 align-items-end">
+                            <div style="max-width: 110px;">
+                                <label for="quantity" class="form-label small text-muted">Quantity</label>
+                                <input id="quantity" type="number" name="quantity" value="{{ old('quantity', 1) }}" min="1"
+                                       max="{{ max(1, min(99, $product->stock)) }}"
+                                       class="form-control @error('quantity') is-invalid @enderror"
+                                       @disabled(! $product->isInStock())>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg flex-grow-1" @disabled(! $product->isInStock())>
+                                <i class="bi bi-cart-plus"></i>
+                                {{ $product->isInStock() ? 'Add to cart' : 'Out of stock' }}
+                            </button>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-lg flex-grow-1" @disabled(! $product->isInStock())>
-                            <i class="bi bi-cart-plus"></i>
-                            {{ $product->isInStock() ? 'Add to cart' : 'Out of stock' }}
-                        </button>
+
+                        @error('quantity')
+                            <div class="text-danger small mt-2">{{ $message }}</div>
+                        @enderror
+                        @error('product_id')
+                            <div class="text-danger small mt-2">{{ $message }}</div>
+                        @enderror
                     </form>
                 </div>
             </div>
