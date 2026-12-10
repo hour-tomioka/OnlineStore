@@ -28,4 +28,39 @@
             </div>
         @endforeach
     </div>
+
+    {{-- Charts: filled in by resources/js/admin-dashboard.js from the JSON at data-url --}}
+    <div class="row g-3 mt-1" id="sales-report" data-url="{{ route('admin.reports.sales') }}">
+        <div class="col-12 col-xl-7">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h6 mb-3">Revenue (last 30 days)</h2>
+                    <div class="chart-box">
+                        <canvas id="revenue-chart" role="img" aria-label="Line chart of revenue per day for the last 30 days"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-5">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h6 mb-3">Top 5 products by units sold</h2>
+                    <div class="chart-box">
+                        <canvas id="top-products-chart" role="img" aria-label="Bar chart of the 5 best-selling products"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- Shown while loading; replaced by an error message if the request fails --}}
+        <div class="col-12" data-report-status>
+            <div class="text-muted small d-flex align-items-center gap-2">
+                <span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Loading sales report…
+            </div>
+        </div>
+    </div>
+
+    @push('scripts')
+        @vite('resources/js/admin-dashboard.js')
+    @endpush
 </x-admin-layout>
