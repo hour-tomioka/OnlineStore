@@ -199,6 +199,27 @@ class CartService
     }
 
     /**
+     * The cart exactly as stored: [product_id => quantity]. Used by checkout,
+     * which loads and locks the products itself.
+     *
+     * @return array<int, int>
+     */
+    public function lines(): array
+    {
+        return $this->raw();
+    }
+
+    /**
+     * The promo code text in the session, without checking it (checkout checks it under a lock).
+     */
+    public function appliedPromoCode(): ?string
+    {
+        $code = $this->session->get(self::PROMO_SESSION_KEY);
+
+        return is_string($code) ? $code : null;
+    }
+
+    /**
      * Load the products in the cart and match them against current stock.
      * With $repair = false nothing is written, so counting the badge on every
      * page never changes the cart behind the customer's back.

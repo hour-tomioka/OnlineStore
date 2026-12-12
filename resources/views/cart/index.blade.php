@@ -136,7 +136,7 @@
                             <span class="fw-semibold">Total</span>
                             <span class="fs-4 fw-bold text-primary" data-cart-total>${{ number_format($total, 2) }}</span>
                         </div>
-                        <a href="{{ url('/checkout') }}" class="btn btn-primary btn-lg w-100">
+                        <a href="{{ route('checkout.create') }}" class="btn btn-primary btn-lg w-100">
                             Proceed to checkout <i class="bi bi-arrow-right"></i>
                         </a>
                     </div>
