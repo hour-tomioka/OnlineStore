@@ -8,9 +8,9 @@
 
                 @include('admin.promo-codes._form', ['promoCode' => null])
 
-                <div class="mt-4">
-                    <button type="submit" class="btn btn-primary">Create promo code</button>
-                    <a href="{{ route('admin.promo-codes.index') }}" class="btn btn-link">Cancel</a>
+                <div class="form-actions mt-4">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Create promo code</button>
+                    <x-cancel-button :href="route('admin.promo-codes.index')" />
                 </div>
             </form>
         </div>

@@ -8,9 +8,9 @@
 
                 @include('admin.products._form', ['product' => null, 'imageSlotsLeft' => \App\Http\Requests\Admin\StoreProductRequest::MAX_IMAGES])
 
-                <div class="mt-4">
-                    <button type="submit" class="btn btn-primary">Create product</button>
-                    <a href="{{ route('admin.products.index') }}" class="btn btn-link">Cancel</a>
+                <div class="form-actions mt-4">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Create product</button>
+                    <x-cancel-button :href="route('admin.products.index')" />
                 </div>
             </form>
         </div>

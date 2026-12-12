@@ -8,8 +8,10 @@
 
                 @include('admin.categories._form', ['category' => null])
 
-                <button type="submit" class="btn btn-primary">Create category</button>
-                <a href="{{ route('admin.categories.index') }}" class="btn btn-link">Cancel</a>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Create category</button>
+                    <x-cancel-button :href="route('admin.categories.index')" />
+                </div>
             </form>
         </div>
     </div>
