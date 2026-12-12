@@ -8,7 +8,7 @@
 
     {{-- Search by name (GET, so the search stays in the URL while paging) --}}
     <form method="GET" action="{{ route('admin.products.index') }}" class="mb-3" role="search">
-        <div class="input-group">
+        <div class="input-group search-pill">
             <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
             <input type="search" name="search" value="{{ $search }}" class="form-control"
                    placeholder="Search products by name" aria-label="Search products by name">

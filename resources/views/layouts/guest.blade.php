@@ -9,8 +9,8 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light">
-    <main class="container py-5">
+<body class="bg-light d-flex flex-column min-vh-100">
+    <main class="container py-5 flex-grow-1">
         <div class="row justify-content-center">
             <div class="col-12 col-sm-10 col-md-7 col-lg-5">
                 <div class="text-center mb-4">
@@ -29,5 +29,7 @@
             </div>
         </div>
     </main>
+
+    @include('layouts.footer')
 </body>
 </html>

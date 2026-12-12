@@ -12,9 +12,9 @@
 
                 @include('admin.products._form', ['imageSlotsLeft' => max(0, $maxImages - $product->images->count())])
 
-                <div class="mt-4">
-                    <button type="submit" class="btn btn-primary">Save changes</button>
-                    <a href="{{ route('admin.products.index') }}" class="btn btn-link">Back to products</a>
+                <div class="form-actions mt-4">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Save changes</button>
+                    <x-cancel-button :href="route('admin.products.index')" />
                 </div>
             </form>
         </div>

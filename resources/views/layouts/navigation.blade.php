@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg bg-white border-bottom shadow-sm">
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top site-navbar">
     <div class="container">
         <a class="navbar-brand fw-bold" href="{{ route('home') }}">
             <i class="bi bi-bag-heart-fill text-primary"></i>
@@ -33,7 +33,7 @@
 
             {{-- Product search: submits to the shop home as ?q= --}}
             <form method="GET" action="{{ route('home') }}" class="d-flex my-2 my-lg-0 me-lg-3 navbar-search" role="search">
-                <div class="input-group input-group-sm">
+                <div class="input-group input-group-sm search-pill">
                     <input type="search" name="q" value="{{ request()->routeIs('home') ? request('q') : '' }}"
                            class="form-control" placeholder="Search products" aria-label="Search products">
                     <button type="submit" class="btn btn-primary" aria-label="Search">
