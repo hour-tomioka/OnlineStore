@@ -24,7 +24,7 @@ sales chart on the dashboard.
 | Many-to-many            | Orders ↔ products through `order_items` (with `quantity` and `unit_price`)                                                                          |
 | File upload             | Product photos: `image`, jpg/png/webp, max 2 MB, random file names, stored on the public disk                                                       |
 | AJAX                    | Add to cart with `fetch()` → JSON → live cart badge + toast, no reload; sales chart loaded from a JSON endpoint                                     |
-| Search / filter         | Catalog search by name, category filter, sort by price/newest; admin search                                                                         |
+| Search / filter         | Catalog search by name, category filter, sort by price/newest; admin product search; admin orders filtered by status and searched by number/customer |
 | Security                | Eloquent only (no SQL injection), Blade `{{ }}` escaping (no XSS), `@csrf` on every form, hashed passwords, server-side authorization, safe uploads |
 | Responsive UI           | Bootstrap 5 + Bootstrap Icons, works on phone and desktop                                                                                           |
 | Seed data               | `php artisan migrate --seed` creates users, 4 categories, 8 products with photos, ~25 orders and promo codes                                        |
@@ -185,8 +185,9 @@ customer actually paid, even if the product price changes later.
 ## Development
 
 Built feature by feature on Git branches (`feature/auth`, `feature/database`,
-`feature/admin-catalog`, `feature/catalog`, `feature/cart`, `feature/checkout`,
-`feature/ajax-cart`, `feature/promo-codes`, `feature/sales-report`) and merged into `main`.
+`feature/admin-catalog`, `feature/catalog`, `feature/cart`, `feature/ajax-cart`,
+`feature/promo-codes`, `feature/sales-report`, `feature/ui-styling`, `feature/checkout`)
+and merged into `main`.
 
 I used AI assistants (Claude and Claude Code) for guidance and code generation. I reviewed,
 tested and can explain every part of the code.
