@@ -3,6 +3,8 @@
 
     @php
         $cards = [
+            ['label' => 'Orders', 'value' => $orderCount, 'icon' => 'receipt', 'color' => 'text-primary', 'route' => 'admin.orders.index'],
+            ['label' => 'Revenue', 'value' => '$'.number_format($revenue, 2), 'icon' => 'cash-stack', 'color' => 'text-success', 'route' => null],
             ['label' => 'Products', 'value' => $productCount, 'icon' => 'box-seam', 'color' => 'text-primary', 'route' => 'admin.products.index'],
             ['label' => 'Categories', 'value' => $categoryCount, 'icon' => 'tags', 'color' => 'text-primary', 'route' => 'admin.categories.index'],
             ['label' => 'Low stock', 'value' => $lowStockCount, 'icon' => 'exclamation-triangle', 'color' => 'text-warning', 'route' => null],
@@ -11,7 +13,7 @@
         ];
     @endphp
 
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-5 g-3">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
         @foreach ($cards as $card)
             <div class="col">
                 <div class="card stat-card h-100">

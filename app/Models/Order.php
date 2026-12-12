@@ -6,6 +6,8 @@ namespace App\Models;
 
 use App\Enums\OrderStatus;
 use Database\Factories\OrderFactory;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -86,5 +88,60 @@ class Order extends Model
         return $this->belongsToMany(Product::class, 'order_items')
             ->withPivot(['quantity', 'unit_price'])
             ->withTimestamps();
+    }
+
+    /**
+     * Admin search: an order number ("#000042" or "42") or the customer's name or email.
+     *
+     * @param  Builder<Order>  $query
+     */
+    #[Scope]
+    protected function search(Builder $query, ?string $term): void
+    {
+        $term = trim((string) $term);
+
+        if ($term === '') {
+            return;
+        }
+
+        $like = '%'.addcslashes($term, '%_\\').'%';
+        $number = ltrim($term, '#');
+
+        $query->where(function (Builder $query) use ($like, $number): void {
+            if ($number !== '' && ctype_digit($number)) {
+                $query->whereKey((int) $number);
+            }
+
+            $query->orWhere('shipping_name', 'like', $like)
+                ->orWhereHas('user', fn (Builder $user) => $user
+                    ->where('name', 'like', $like)
+                    ->orWhere('email', 'like', $like));
+        });
+    }
+
+    /**
+     * Orders with this status (no filter when null).
+     *
+     * @param  Builder<Order>  $query
+     */
+    #[Scope]
+    protected function withStatus(Builder $query, ?OrderStatus $status): void
+    {
+        if ($status !== null) {
+            $query->where('status', $status);
+        }
+    }
+
+    /**
+     * The number customers and admins see, e.g. "#000042".
+     */
+    public function number(): string
+    {
+        return '#'.str_pad((string) $this->id, 6, '0', STR_PAD_LEFT);
+    }
+
+    public function formattedTotal(): string
+    {
+        return '$'.number_format((float) $this->total, 2);
     }
 }
