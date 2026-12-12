@@ -23,6 +23,7 @@ use Illuminate\Support\Facades\Route;
 */
 Route::get('/', [ProductController::class, 'index'])->name('home');
 Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name('products.show');
+Route::view('/help', 'help')->name('help');
 
 /*
 | Session cart: guests can use it too.

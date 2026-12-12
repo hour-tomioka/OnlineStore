@@ -12,6 +12,11 @@ use Illuminate\View\View;
 class ProductController extends Controller
 {
     /**
+     * How many best sellers the shop home carousel shows.
+     */
+    public const int BEST_SELLERS = 5;
+
+    /**
      * Public shop home: product grid with category, search and sort filters.
      */
     public function index(Request $request): View
@@ -32,10 +37,21 @@ class ProductController extends Controller
             ->paginate(12)
             ->withQueryString();
 
+        // The best-seller carousel is only on the plain shop home, not on search or category results
+        $isShopHome = $category === '' && $search === '' && $products->currentPage() === 1;
+
         return view('products.index', [
             'products' => $products,
-            'categories' => Category::withCount('products')->orderBy('name')->get(),
+            'bestSellers' => $isShopHome
+                ? Product::query()
+                    ->with(['category', 'primaryImage'])
+                    ->bestSelling()
+                    ->where('stock', '>', 0) // only products that can be added to the cart
+                    ->limit(self::BEST_SELLERS)
+                    ->get()
+                : collect(),
             'activeCategory' => $category,
+            'activeCategoryName' => $category === '' ? null : Category::where('slug', $category)->value('name'),
             'search' => $search,
             'sort' => $sort,
             'sortOptions' => Product::SORT_OPTIONS,

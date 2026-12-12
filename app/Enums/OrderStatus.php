@@ -22,6 +22,19 @@ enum OrderStatus: string
     }
 
     /**
+     * What the status means for the customer (shown on the Help page).
+     */
+    public function description(): string
+    {
+        return match ($this) {
+            self::Pending => 'We received your order and are preparing it.',
+            self::Paid => 'Your payment is confirmed.',
+            self::Shipped => 'Your order is on its way.',
+            self::Cancelled => 'The order was cancelled and nothing will be sent.',
+        };
+    }
+
+    /**
      * Bootstrap badge colour for this status.
      */
     public function color(): string

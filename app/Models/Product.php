@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\OrderStatus;
 use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -151,6 +152,26 @@ class Product extends Model
             'price_desc' => $query->orderByDesc('price')->orderBy('id'),
             default => $query->latest()->orderByDesc('id'),
         };
+    }
+
+    /**
+     * Products that have been sold, best seller first, with the units sold as
+     * "units_sold". Cancelled orders don't count (same rule as the sales report).
+     *
+     * @param  Builder<Product>  $query
+     */
+    #[Scope]
+    protected function bestSelling(Builder $query): void
+    {
+        $countedItems = fn (Builder $items): Builder => $items->whereHas(
+            'order',
+            fn (Builder $order): Builder => $order->where('status', '!=', OrderStatus::Cancelled),
+        );
+
+        $query->whereHas('orderItems', $countedItems)
+            ->withSum(['orderItems as units_sold' => $countedItems], 'quantity')
+            ->orderByDesc('units_sold')
+            ->orderBy('name');
     }
 
     public function isInStock(): bool

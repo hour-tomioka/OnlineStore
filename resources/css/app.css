@@ -75,15 +75,6 @@ body,
     border-color: var(--tn-accent);
 }
 
-.navbar-brand,
-.navbar-brand i {
-    color: var(--tn-accent) !important;
-}
-
-.navbar-brand i {
-    font-size: 1.4rem;
-}
-
 /* ---- General polish (all pages) ---- */
 body {
     color: #1e293b;
@@ -162,7 +153,7 @@ h6,
     gap: 0.5rem;
 }
 
-/* Rounded "pill" search bars (navbar + admin product search) */
+/* Rounded "pill" search bars (shop sidebar + admin searches) */
 .search-pill > :first-child {
     border-top-left-radius: 50rem !important;
     border-bottom-left-radius: 50rem !important;
@@ -177,28 +168,6 @@ h6,
 
 .search-pill .input-group-text + .form-control {
     border-left: 0;
-}
-
-/* ---- Shop top navbar ---- */
-.site-navbar {
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-}
-
-.site-navbar .nav-link {
-    font-weight: 500;
-    color: #334155;
-    border-radius: 8px;
-}
-
-.site-navbar .nav-link:hover,
-.site-navbar .nav-link.active {
-    color: var(--tn-accent);
-}
-
-@media (min-width: 992px) {
-    .navbar-search {
-        min-width: 280px;
-    }
 }
 
 /* ---- Site footer ---- */
@@ -281,17 +250,19 @@ h6,
     color: #fff;
 }
 
-/* ---- Admin layout: full-height sidebar instead of the top navbar ---- */
+/* ---- Sidebar layouts: the shop (shop-*) and the admin area (admin-*) share these rules ---- */
 .admin-body {
     min-height: 100vh;
 }
 
-.admin-shell {
+.admin-shell,
+.shop-shell {
     display: flex;
     min-height: 100vh;
 }
 
-.admin-brand {
+.admin-brand,
+.shop-brand {
     display: flex;
     align-items: center;
     gap: 0.4rem;
@@ -312,7 +283,8 @@ h6,
     padding: 0.15rem 0.5rem;
 }
 
-.admin-topbar {
+.admin-topbar,
+.shop-topbar {
     position: sticky;
     top: 0;
     z-index: 1020;
@@ -324,19 +296,22 @@ h6,
     border-bottom: 1px solid var(--tn-border);
 }
 
-.admin-sidebar {
+.admin-sidebar,
+.shop-sidebar {
     --bs-offcanvas-width: 260px;
     background-color: #fff;
 }
 
-.admin-sidebar .offcanvas-body {
+.admin-sidebar .offcanvas-body,
+.shop-sidebar .offcanvas-body {
     display: flex;
     flex-direction: column;
     padding: 1.25rem 1rem;
 }
 
 @media (min-width: 992px) {
-    .admin-sidebar {
+    .admin-sidebar,
+    .shop-sidebar {
         position: sticky;
         top: 0;
         width: 260px;
@@ -347,14 +322,16 @@ h6,
     }
 
     /* Bootstrap shrinks the body of an "offcanvas-lg" on large screens: undo that */
-    .admin-sidebar .offcanvas-body {
+    .admin-sidebar .offcanvas-body,
+    .shop-sidebar .offcanvas-body {
         flex-grow: 1;
         padding: 1.5rem 1rem;
         overflow-y: auto;
     }
 }
 
-.admin-sidebar-heading {
+.admin-sidebar-heading,
+.shop-sidebar-heading {
     font-size: 0.7rem;
     font-weight: 600;
     text-transform: uppercase;
@@ -363,34 +340,40 @@ h6,
     margin: 0 0 0.5rem 0.75rem;
 }
 
-.admin-sidebar .nav-link {
+.admin-sidebar .nav-link,
+.shop-sidebar .nav-link {
     color: #334155;
     border-radius: 10px;
     padding: 0.55rem 0.75rem;
     font-weight: 500;
 }
 
-.admin-sidebar .nav-link:hover {
+.admin-sidebar .nav-link:hover,
+.shop-sidebar .nav-link:hover {
     background-color: var(--tn-bg);
     color: var(--tn-accent);
 }
 
-.admin-sidebar .nav-link.active {
+.admin-sidebar .nav-link.active,
+.shop-sidebar .nav-link.active {
     background-color: var(--tn-accent);
     color: #fff;
 }
 
-.admin-sidebar .nav-link.disabled {
+.admin-sidebar .nav-link.disabled,
+.shop-sidebar .nav-link.disabled {
     color: #94a3b8;
 }
 
-.admin-user {
+.admin-user,
+.shop-user {
     border-top: 1px solid var(--tn-border);
     padding-top: 1rem;
     margin-top: 1.5rem;
 }
 
-.admin-main {
+.admin-main,
+.shop-main {
     display: flex;
     flex-direction: column;
     flex-grow: 1;
@@ -454,14 +437,67 @@ h6,
     color: #fff;
 }
 
-.category-list .list-group-item {
-    border: 0;
-    border-radius: 8px;
+/* Shop top bar: search grows to fill the space, up to a comfortable width */
+.shop-topbar {
+    gap: 0.75rem;
 }
 
-.category-list .list-group-item.active {
-    background-color: var(--tn-accent);
+.shop-search {
+    flex: 1 1 auto;
+    max-width: 560px;
+    min-width: 0;
+}
+
+@media (min-width: 992px) {
+    .shop-topbar {
+        padding: 0.85rem 2.5rem;
+    }
+}
+
+/* Best-sellers hero carousel */
+.hero-carousel .carousel-item > .row {
+    min-height: 320px;
+    padding-bottom: 3rem !important; /* room for the dots */
+}
+
+.hero-carousel .carousel-control-prev,
+.hero-carousel .carousel-control-next {
+    width: 3rem;
+}
+
+.hero-badge {
+    background-color: rgba(255, 255, 255, 0.15);
     color: #fff;
+    font-weight: 600;
+}
+
+.hero-image {
+    max-width: 260px;
+    margin-left: auto;
+    margin-right: 2rem;
+    background-color: #fff;
+    border-radius: var(--tn-radius);
+    overflow: hidden;
+}
+
+.hero-image img {
+    object-fit: cover;
+}
+
+/* Product count next to each category in the shop sidebar */
+.sidebar-count {
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+.shop-sidebar .nav-link.active .sidebar-count {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* The shop sidebar's cart badge sits in the row, not over the icon */
+.shop-sidebar .nav-link.active .badge {
+    background-color: #fff !important;
+    color: var(--tn-accent);
 }
 
 .product-card {

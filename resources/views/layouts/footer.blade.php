@@ -31,7 +31,7 @@
                             <li><a href="{{ route('admin.dashboard') }}">Admin area</a></li>
                         @endif
                     @else
-                        <li><a href="{{ route('login') }}">Log in</a></li>
+                        <li><a href="{{ route('login') }}">Sign in</a></li>
                         <li><a href="{{ route('register') }}">Create an account</a></li>
                     @endauth
                 </ul>

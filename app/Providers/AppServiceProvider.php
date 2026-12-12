@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Models\Category;
 use App\Services\CartService;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\View;
@@ -27,9 +28,13 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrapFive();
 
-        // Every page that shows the navbar gets $cartCount for the cart badge.
-        View::composer('layouts.navigation', function (ViewInstance $view): void {
-            $view->with('cartCount', app(CartService::class)->count());
+        // Every shop page gets $cartCount for the cart badges and $sidebarCategories
+        // for the sidebar (layouts.sidebar is @included by layouts.app, so it sees both).
+        View::composer('layouts.app', function (ViewInstance $view): void {
+            $view->with([
+                'cartCount' => app(CartService::class)->count(),
+                'sidebarCategories' => Category::query()->withCount('products')->orderBy('name')->get(),
+            ]);
         });
     }
 }
